@@ -1,0 +1,5 @@
+sentence-transformers>=5.0.0
+faiss-cpu>=1.13.0
+pypdf>=5.0.0
+groq>=1.0.0
+numpy>=2.0.0

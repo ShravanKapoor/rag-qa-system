@@ -1,0 +1,27 @@
+Sample test queries for data/company_policy.txt
+
+1. How many leaves are allowed?
+   Expected: 20 days of paid leave annually (casual + earned combined)
+
+2. What is the notice period for interns?
+   Expected: 15 days
+
+3. Can I work from home?
+   Expected: Up to 2 days/week with manager approval; full remote needs HR + dept head approval
+
+4. What is the health insurance coverage?
+   Expected: Up to 5 lakh rupees per employee, extendable to immediate family
+
+5. How long is the probation period?
+   Expected: 6 months
+
+6. What are the standard working hours?
+   Expected: 9 hours/day, 5 days/week, Monday to Friday
+
+7. What is the maternity leave duration?
+   Expected: 26 weeks
+
+8. What happens if I don't submit reimbursement claims on time?
+   Expected: Should trigger the "not found / no hallucination" behavior,
+   since the document does not specify this — good test for the
+   no-hallucination requirement.
