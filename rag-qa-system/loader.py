@@ -16,9 +16,15 @@ def load_document(file_path: str) -> str:
 
     elif ext == ".pdf":
         reader = PdfReader(file_path)
-        text = ""
-        for page in reader.pages:
-            text += page.extract_text() + "\n"
+        # extract_text() can return None/"" for pages with no text layer
+        # (e.g. scanned images), so skip those instead of crashing.
+        pages = [page.extract_text() or "" for page in reader.pages]
+        text = "\n".join(p for p in pages if p.strip())
+        if not text.strip():
+            raise ValueError(
+                f"No extractable text found in {file_path}. "
+                "It may be a scanned/image-only PDF, which needs OCR first."
+            )
         return text
 
     else:
